@@ -1,0 +1,631 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midnight Brew House | Premium Coffee Experience</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS Link -->
+     <style>/* ================================
+   GLOBAL STYLES
+================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #0f0f0f;
+    color: #f5f5f5;
+    line-height: 1.6;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #111;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #c6a75e, #8b6b2f);
+    border-radius: 10px;
+}
+
+/* ================================
+   REUSABLE CLASSES
+================================ */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.gold-text {
+    color: #c6a75e;
+}
+
+.bg-dark {
+    background: #141414;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #c6a75e, #8b6b2f);
+    color: #000;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(198, 167, 94, 0.4);
+}
+
+.btn-outline {
+    border: 2px solid #c6a75e;
+    color: #c6a75e;
+}
+
+.btn-outline:hover {
+    background: #c6a75e;
+    color: #000;
+}
+
+/* ================================
+   HEADER / NAVBAR
+================================ */
+#header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 999;
+    backdrop-filter: blur(10px);
+    background: rgba(15, 15, 15, 0.8);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    text-decoration: none;
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #c6a75e;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* ================================
+   HERO SECTION
+================================ */
+.hero {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb') center/cover no-repeat;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-family: 'Playfair Display', serif;
+}
+
+.hero p {
+    margin: 20px 0;
+    font-size: 1.1rem;
+}
+
+/* ================================
+   ABOUT SECTION
+================================ */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+.about-text p {
+    margin-bottom: 20px;
+    color: #ccc;
+}
+
+/* ================================
+   MENU SECTION
+================================ */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.menu-card {
+    background: #1a1a1a;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.menu-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(198,167,94,0.3);
+}
+
+.card-img img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #c6a75e;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* ================================
+   LOCATION SECTION
+================================ */
+.location-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.location-info {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.info-item i {
+    font-size: 1.5rem;
+    color: #c6a75e;
+    margin-bottom: 10px;
+}
+
+.map-container iframe {
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* ================================
+   REVIEWS SECTION
+================================ */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.review-card {
+    background: rgba(255,255,255,0.05);
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(8px);
+    transition: 0.3s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(198,167,94,0.3);
+}
+
+.stars {
+    color: #c6a75e;
+    margin-bottom: 10px;
+}
+
+/* ================================
+   CONTACT SECTION
+================================ */
+.contact-container {
+    display: flex;
+    justify-content: center;
+}
+
+.contact-form-wrapper {
+    width: 100%;
+    max-width: 600px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    background: #1a1a1a;
+    color: white;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #c6a75e;
+    box-shadow: 0 0 10px rgba(198,167,94,0.4);
+}
+
+/* ================================
+   FOOTER
+================================ */
+footer {
+    background: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.95)),
+    url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085') center/cover no-repeat;
+    padding: 60px 0;
+    text-align: center;
+}
+
+footer p {
+    color: #aaa;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+@media (max-width: 992px) {
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .about-grid,
+    .location-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .menu-grid,
+    .reviews-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero h1 {
+        font-size: 2rem;
+    }
+}
+</style>
+    
+    
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">Midnight Brew <span class="gold-text">Society</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#location">Location</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <h1 class="fade-in">Where Coffee Meets <br> <span class="gold-text">Comfort</span></h1>
+            <p class="fade-in">Experience the finest roasted beans in an atmosphere of pure luxury.</p>
+            <a href="#menu" class="btn btn-primary fade-in">View Menu</a>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="section-padding">
+        <div class="container about-grid">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cafe Interior">
+            </div>
+            <div class="about-text">
+                <h2 class="section-title">Our Story</h2>
+                <p class="fade-in">
+                    Founded in the heart of the city, Midnight Brew Society was born from a passion for the perfect cup. We believe that coffee is more than just a drink; it's a ritual. 
+                </p>
+                <p class="fade-in">
+                    Sourcing our beans from the highest altitudes and roasting them to perfection, we bring you a taste of elegance in every sip. Our space is designed to be your sanctuary—a place to unwind, work, or connect with loved ones under the warm glow of our lights.
+                </p>
+                <a href="#contact" class="btn btn-outline">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section-padding bg-dark">
+        <div class="container">
+            <h2 class="section-title text-center">Curated Menu</h2>
+            <div class="menu-grid">
+                
+                <!-- Coffee Items -->
+                <div class="menu-card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e18" alt="Espresso">
+                    </div>
+                    <div class="card-content">
+                        <h3>Midnight Espresso</h3>
+                        <p class="price">₹180</p>
+                        <p>Strong, bold espresso shot with deep roasted aroma.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735" alt="Latte">
+                    </div>
+                    <div class="card-content">
+                        <h3>Caramel Latte</h3>
+                        <p class="price">₹240</p>
+                        <p>Smooth espresso blended with steamed milk and caramel drizzle.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93" alt="Cappuccino">
+                    </div>
+                    <div class="card-content">
+                        <h3>Hazelnut Cappuccino</h3>
+                        <p class="price">₹220</p>
+                        <p>Frothy cappuccino infused with rich hazelnut flavor.</p>
+                    </div>
+                </div>
+
+                <!-- Snacks -->
+                <div class="menu-card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1555507036-ab794f4afe5f" alt="Croissant">
+                    </div>
+                    <div class="card-content">
+                        <h3>Garlic Cheese Croissant</h3>
+                        <p class="price">₹160</p>
+                        <p>Flaky buttery croissant stuffed with garlic cheese filling.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1553909489-cd47e0907980" alt="Sandwich">
+                    </div>
+                    <div class="card-content">
+                        <h3>Classic Veg Sandwich</h3>
+                        <p class="price">₹150</p>
+                        <p>Fresh veggies layered with creamy mayo and herbs.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1604908554025-8a255a6fdb3c" alt="Wrap">
+                    </div>
+                    <div class="card-content">
+                        <h3>Spicy Paneer Wrap</h3>
+                        <p class="price">₹190</p>
+                        <p>Soft tortilla wrap filled with spicy grilled paneer.</p>
+                    </div>
+                </div>
+
+                <!-- Desserts -->
+                <div class="menu-card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c" alt="Lava Cake">
+                    </div>
+                    <div class="card-content">
+                        <h3>Chocolate Lava Cake</h3>
+                        <p class="price">₹210</p>
+                        <p>Warm chocolate cake with molten center.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb" alt="Cheesecake">
+                    </div>
+                    <div class="card-content">
+                        <h3>Blueberry Cheesecake</h3>
+                        <p class="price">₹230</p>
+                        <p>Creamy cheesecake topped with fresh blueberry glaze.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9" alt="Tiramisu">
+                    </div>
+                    <div class="card-content">
+                        <h3>Tiramisu Delight</h3>
+                        <p class="price">₹250</p>
+                        <p>Classic Italian dessert layered with coffee and mascarpone.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="section-padding">
+        <div class="container">
+            <h2 class="section-title text-center">Visit Us</h2>
+            <div class="location-wrapper">
+                <div class="location-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Address</h3>
+                        <p>27 Brew Street, Connaught Place,<br>New Delhi, India</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <h3>Working Hours</h3>
+                        <p>9:00 AM – 11:00 PM<br>(Mon-Sun)</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <h3>Contact</h3>
+                        <p>+91 98765 43210<br>hello@midnightbrew.com</p>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <!-- Placeholder Map -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.0666666666665!2d77.2090!3d28.6270!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDM3JzM3LjIiTiA3N8KwMTInMzIuNCJF!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="section-padding bg-dark">
+        <div class="container">
+            <h2 class="section-title text-center">What They Say</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Best coffee in town! The atmosphere is unmatched."</p>
+                    <h4>Aarav Sharma</h4>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Amazing vibe and cozy atmosphere. Perfect for reading."</p>
+                    <h4>Riya Mehta</h4>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★☆</div>
+                    <p>"Loved the desserts, especially the lava cake."</p>
+                    <h4>Karan Malhotra</h4>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Perfect place for evening chill sessions with friends."</p>
+                    <h4>Sneha Kapoor</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding">
+        <div class="container contact-container">
+            <div class="contact-form-wrapper">
+                <h2 class="section-title">Get in Touch</h2>
+                <form action="#">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Your Email" required>
+                    </div>
+                   
